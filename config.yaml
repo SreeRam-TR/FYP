@@ -1,0 +1,75 @@
+# CATS Configuration (Based on Paper Specifications)
+
+simulation:
+  duration: 300  # seconds
+  timestep: 0.1  # SUMO timestep
+  num_vehicles: 10
+  num_malicious: 2
+  seed: 42  # For reproducibility
+
+sumo:
+  gui: true  # Set to false for headless mode
+  highway_length: 2000  # meters
+  num_lanes: 3
+  speed_limit: 33.33  # m/s (120 km/h)
+  step_length: 0.1  # seconds
+  
+v2x:
+  range: 300  # meters (communication range)
+  frequency: 10  # Hz (messages per second)
+  message_delay: 0.01  # seconds (network latency)
+  
+cats:
+  tive: 5.0   # Inter-vote time (seconds) - from paper
+  tide: 10.0  # Inter-downvote time (seconds) - from paper
+  
+reputation:
+  initial_score: 0
+  upvote_weight: 1
+  downvote_weight: -5
+  untrust_threshold: -10
+  ban_threshold: -20
+  decay_rate: 0.1  # Reputation recovery per second
+  recovery_enabled: true
+  
+flagging:
+  window_duration: 30  # seconds
+  yellow_flag_expiry: 60  # seconds
+  red_flag_threshold: 2  # Number of flags to ban
+  
+crypto:
+  key_size: 2048  # RSA key size
+  pseudonym_lifetime: 300  # seconds
+  signature_algorithm: "RSA-PSS"
+  hash_algorithm: "SHA256"
+  
+attacks:
+  false_data_injection:
+    enabled: true
+    phantom_vehicle_probability: 0.3
+    false_position_offset: 50  # meters
+    attack_start_time: 30  # seconds
+  
+  on_off_attack:
+    enabled: false
+    attack_duration: 20  # seconds
+    normal_duration: 40  # seconds
+    
+visualization:
+  window_width: 1600
+  window_height: 900
+  fps: 30
+  show_v2x_range: true
+  show_votes: true
+  show_metrics: true
+  
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_directory: "data/logs"
+  
+metrics:
+  output_directory: "data/metrics"
+  save_interval: 1.0  # seconds
+  generate_plots: true
+

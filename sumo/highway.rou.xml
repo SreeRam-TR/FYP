@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CATS Highway Routes - 10 vehicles (8 honest, 2 malicious) -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Vehicle Types -->
+    <vType id="honest" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="33.33" color="0,255,0"/>
+    <vType id="malicious" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="33.33" color="255,0,0"/>
+
+    <!-- Route Definition -->
+    <route id="highway_route" edges="highway"/>
+
+    <!-- Honest Vehicles (IDs: veh_0 to veh_7) -->
+    <vehicle id="veh_0" type="honest" route="highway_route" depart="0" departLane="0" departSpeed="25"/>
+    <vehicle id="veh_1" type="honest" route="highway_route" depart="2" departLane="1" departSpeed="27"/>
+    <vehicle id="veh_2" type="honest" route="highway_route" depart="4" departLane="2" departSpeed="26"/>
+    <vehicle id="veh_3" type="honest" route="highway_route" depart="6" departLane="0" departSpeed="28"/>
+    <vehicle id="veh_4" type="honest" route="highway_route" depart="8" departLane="1" departSpeed="25"/>
+    <vehicle id="veh_5" type="honest" route="highway_route" depart="10" departLane="2" departSpeed="29"/>
+    <vehicle id="veh_6" type="honest" route="highway_route" depart="12" departLane="0" departSpeed="27"/>
+    <vehicle id="veh_7" type="honest" route="highway_route" depart="14" departLane="1" departSpeed="26"/>
+
+    <!-- Malicious Vehicles (IDs: veh_8, veh_9) -->
+    <vehicle id="veh_8" type="malicious" route="highway_route" depart="16" departLane="2" departSpeed="28"/>
+    <vehicle id="veh_9" type="malicious" route="highway_route" depart="18" departLane="1" departSpeed="25"/>
+
+</routes>
+
